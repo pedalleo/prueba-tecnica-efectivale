@@ -17,7 +17,7 @@ public class ClienteRepository {
     private EntityManager entityManager;
 
     // Calls PostgreSQL function and maps return value to Cliente entity
-    public List<Cliente> findLast5Clients() {
+    public List<Cliente> findLast5Clientes() {
 
         String sql = "SELECT * FROM sp_get_clientes()";
 
@@ -28,7 +28,7 @@ public class ClienteRepository {
 
     // Calls stored procedure (SP), inserts new client and returns id from added client
     @Transactional
-    public Integer addClient(String clienteNombre, Boolean clienteActivo) {
+    public Integer addCliente(String clienteNombre, Boolean clienteActivo) {
 
         StoredProcedureQuery query = entityManager
                 .createStoredProcedureQuery("sp_add_cliente");
@@ -48,7 +48,7 @@ public class ClienteRepository {
 
     // Calls stored procedure to update an existing client
     @Transactional
-    public void updateClient(Integer clienteId,
+    public void updateCliente(Integer clienteId,
                              String clienteNombre,
                              Boolean clienteActivo) {
 

@@ -17,7 +17,7 @@ public class ConsignatarioRepository {
     private EntityManager entityManager;
 
     // Calls POstgreSQL function and maps return value to Consignatario entity
-    public List<Consignatario> findLast5Consignees() {
+    public List<Consignatario> findLast5Consignatarios() {
 
         String sql = "SELECT * FROM sp_get_consignatarios()";
 
@@ -28,7 +28,7 @@ public class ConsignatarioRepository {
 
     // Calls stored procedure (SP), inserts new consignee and returns id from consignee added
     @Transactional
-    public Integer addConsignee(Integer clienteId, String consignatarioNombre, Boolean consignatarioActivo) {
+    public Integer addConsignatario(Integer clienteId, String consignatarioNombre, Boolean consignatarioActivo) {
 
         StoredProcedureQuery query = entityManager
                 .createStoredProcedureQuery("sp_add_consignatario");
@@ -48,9 +48,9 @@ public class ConsignatarioRepository {
         return (Integer) query.getOutputParameterValue("p_consignatarioid");
     }
 
-    // Calls stores procedure (SP) to update an existing consignee
+    // Calls stored procedure (SP) to update an existing consignee
     @Transactional
-    public void updateConsignee(Integer clienteId,
+    public void updateConsignatario(Integer clienteId,
                                 Integer consignatarioId,
                                 String consignatarioNombre,
                                 Boolean consignatarioActivo) {
