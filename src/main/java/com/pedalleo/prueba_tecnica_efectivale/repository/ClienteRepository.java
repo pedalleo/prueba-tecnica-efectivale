@@ -48,7 +48,9 @@ public class ClienteRepository {
 
     // Calls stored procedure to update an existing client
     @Transactional
-    public void updateClient(Integer clienteId, String clienteNombre, Boolean clienteActivo) {
+    public void updateClient(Integer clienteId,
+                             String clienteNombre,
+                             Boolean clienteActivo) {
 
         StoredProcedureQuery query = entityManager
                 .createStoredProcedureQuery("sp_update_cliente");
