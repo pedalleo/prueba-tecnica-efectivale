@@ -20,7 +20,7 @@ public class Cliente {
     @Column(name = "clienteid")
     private Integer clienteId;
 
-    @Column(name = "clienteactvio", nullable = false)
+    @Column(name = "clienteactivo", nullable = false)
     private Boolean clienteActivo;
 
     @Column(name = "clientenombre", nullable = false)
