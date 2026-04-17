@@ -1,0 +1,39 @@
+services:
+
+  evser-db:
+    image: postgres:14
+    container_name: evser-db
+    restart: always
+    environment:
+      POSTGRES_USER: evser_user
+      POSTGRES_PASSWORD: evser_pass
+      POSTGRES_DB: evser
+      TZ: America/Mexico_City
+      PGTZ: America/Mexico_City
+    ports:
+      - "5432:5432"
+    volumes:
+      - evser_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+    networks:
+      - evser-network
+
+  evser-adminer:
+    image: adminer:latest
+    container_name: evser-adminer
+    restart: always
+    environment:
+      TZ: America/Mexico_City
+    ports:
+      - "8888:8080"
+    depends_on:
+      - evser-db
+    networks:
+      - evser-network
+
+volumes:
+  evser_data:
+
+networks:
+  evser-network:
+    driver: bridge
