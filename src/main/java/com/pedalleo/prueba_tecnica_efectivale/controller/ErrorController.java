@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import javax.validation.ConstraintViolation;
 import javax.validation.ConstraintViolationException;
 
+// Centralized exception handler
 @RestControllerAdvice
 public class ErrorController {
 
