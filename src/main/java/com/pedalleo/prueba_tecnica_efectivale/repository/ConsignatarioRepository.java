@@ -78,4 +78,39 @@ public class ConsignatarioRepository {
         query.execute();
     }
 
+    // Calls sp to reassign Consignatario
+    @Transactional
+    public Integer reassignConsignatario(Integer clienteIdActual,
+                                         Integer consignatarioIdActual,
+                                         Integer clienteIdNuevo,
+                                         String consignatarioNombre,
+                                         Boolean consignatarioActivo) {
+
+        StoredProcedureQuery query = entityManager
+                .createStoredProcedureQuery("sp_reassign_consignatario");
+
+        query.registerStoredProcedureParameter("p_clienteid_actual", Integer.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("p_consignatarioid_actual", Integer.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("p_clienteid_nuevo", Integer.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("p_consignatarionombre", String.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("p_consignatarioactivo", Boolean.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter("p_consignatarioid_nuevo", Integer.class, ParameterMode.INOUT);
+
+        query.setParameter("p_clienteid_actual", clienteIdActual);
+        query.setParameter("p_consignatarioid_actual", consignatarioIdActual);
+        query.setParameter("p_clienteid_nuevo", clienteIdNuevo);
+        query.setParameter("p_consignatarionombre", consignatarioNombre);
+        query.setParameter("p_consignatarioactivo", consignatarioActivo);
+
+        query.unwrap(org.hibernate.procedure.ProcedureCall.class)
+                .getParameterRegistration("p_consignatarioid_nuevo")
+                .enablePassingNulls(true);
+
+        query.setParameter("p_consignatarioid_nuevo", null);
+
+        query.execute();
+
+        return (Integer) query.getOutputParameterValue("p_consignatarioid_nuevo");
+    }
+
 }

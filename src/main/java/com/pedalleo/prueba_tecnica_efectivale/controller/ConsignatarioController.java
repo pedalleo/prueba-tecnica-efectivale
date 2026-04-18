@@ -71,4 +71,22 @@ public class ConsignatarioController {
         return ResponseEntity.ok(response);
     }
 
+    @PutMapping("/{consignatarioId}/reasignar/{clienteIdActual}")
+    public ResponseEntity<ApiResponseDto<ConsignatarioResponseDto>> reassignConsignatario(
+            @PathVariable Integer consignatarioId,
+            @PathVariable Integer clienteIdActual,
+            @Valid @RequestBody ConsignatarioRequestDto requestDto) {
+
+        ConsignatarioResponseDto consignatarioUpdated =
+                consignatarioService.reassignConsignatario(clienteIdActual, consignatarioId, requestDto);
+
+        ApiResponseDto<ConsignatarioResponseDto> response = ApiResponseDto.<ConsignatarioResponseDto>builder()
+                .success(true)
+                .message("Consignatario reasignado correctamente.")
+                .data(consignatarioUpdated)
+                .build();
+
+        return ResponseEntity.ok(response);
+    }
+
 }

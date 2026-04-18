@@ -72,4 +72,28 @@ public class ConsignatarioService {
         return consignatarioMapper.toResponseDto(consignatario);
     }
 
+
+    @Transactional
+    public ConsignatarioResponseDto reassignConsignatario(Integer clienteIdActual,
+                                                          Integer consignatarioIdActual,
+                                                          ConsignatarioRequestDto requestDto) {
+
+        Integer nuevoConsignatarioId = consignatarioRepository.reassignConsignatario(
+                clienteIdActual,
+                consignatarioIdActual,
+                requestDto.getClienteId(),
+                requestDto.getConsignatarioNombre().trim(),
+                requestDto.getConsignatarioActivo()
+        );
+
+        Consignatario consignatario = Consignatario.builder()
+                .clienteId(requestDto.getClienteId())
+                .consignatarioId(nuevoConsignatarioId)
+                .consignatarioNombre(requestDto.getConsignatarioNombre().trim())
+                .consignatarioActivo(requestDto.getConsignatarioActivo())
+                .build();
+
+        return consignatarioMapper.toResponseDto(consignatario);
+    }
+
 }

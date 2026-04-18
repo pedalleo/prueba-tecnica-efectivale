@@ -16,7 +16,7 @@ public class ConsignatarioRequestDto {
     @Size(min = 2, max = 255, message = "El nombre del consignatario debe estar entre {min} y {max} caracteres.")
     @Pattern(
             regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$",
-            message = "El nombre del cliente no debe contener números ni caracteres especiales."
+            message = "El nombre del consignatario no debe contener números ni caracteres especiales."
     )
     private String consignatarioNombre;
 

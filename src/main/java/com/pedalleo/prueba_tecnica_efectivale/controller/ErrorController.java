@@ -105,6 +105,19 @@ public class ErrorController {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 
+    @ExceptionHandler(org.springframework.orm.jpa.JpaSystemException.class)
+    public ResponseEntity<ApiResponseDto<Object>> handleJpaSystemException(
+            org.springframework.orm.jpa.JpaSystemException ex) {
+
+        ApiResponseDto<Object> response = ApiResponseDto.builder()
+                .success(false)
+                .message("Ocurrió un error al procesar la operación en la base de datos.")
+                .data(null)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
     // Handles any unexpected exception not covered above
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponseDto<Object>> handleGenericException(Exception ex) {

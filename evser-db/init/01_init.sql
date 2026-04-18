@@ -188,3 +188,73 @@ BEGIN
     END IF;
 END;
 $$;
+
+
+-- =========================================================
+-- PROCEDURES PARA REASIGNAR CONSIGNATARIO
+-- =========================================================
+
+CREATE OR REPLACE PROCEDURE sp_reassign_consignatario(
+    IN p_clienteid_actual INT,
+    IN p_consignatarioid_actual INT,
+    IN p_clienteid_nuevo INT,
+    IN p_consignatarionombre VARCHAR,
+    IN p_consignatarioactivo BOOLEAN,
+    INOUT p_consignatarioid_nuevo INT
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- Validates original consignatario exists
+    IF NOT EXISTS (
+        SELECT 1
+        FROM consignatario
+        WHERE clienteid = p_clienteid_actual
+          AND consignatarioid = p_consignatarioid_actual
+    ) THEN
+        RAISE EXCEPTION
+            'Consignatario con ID % para cliente % no encontrado',
+            p_consignatarioid_actual, p_clienteid_actual;
+    END IF;
+
+    -- Validates destination client exists
+    IF NOT EXISTS (
+        SELECT 1
+        FROM cliente
+        WHERE clienteid = p_clienteid_nuevo
+    ) THEN
+        RAISE EXCEPTION
+            'Cliente destino con ID % no encontrado',
+            p_clienteid_nuevo;
+    END IF;
+
+    -- If client does not change, keep same consignatarioid
+    IF p_clienteid_actual = p_clienteid_nuevo THEN
+        p_consignatarioid_nuevo := p_consignatarioid_actual;
+
+UPDATE consignatario
+SET consignatarionombre = p_consignatarionombre,
+    consignatarioactivo = p_consignatarioactivo,
+    consignatariofechamodificacion = now()
+WHERE clienteid = p_clienteid_actual
+  AND consignatarioid = p_consignatarioid_actual;
+
+ELSE
+        -- Generates next consignatarioid for destination client
+SELECT COALESCE(MAX(consignatarioid), 0) + 1
+INTO p_consignatarioid_nuevo
+FROM consignatario
+WHERE clienteid = p_clienteid_nuevo;
+
+-- Moves consignatario to destination client
+UPDATE consignatario
+SET clienteid = p_clienteid_nuevo,
+    consignatarioid = p_consignatarioid_nuevo,
+    consignatarionombre = p_consignatarionombre,
+    consignatarioactivo = p_consignatarioactivo,
+    consignatariofechamodificacion = now()
+WHERE clienteid = p_clienteid_actual
+  AND consignatarioid = p_consignatarioid_actual;
+END IF;
+END;
+$$;
