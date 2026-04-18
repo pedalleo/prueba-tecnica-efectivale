@@ -205,7 +205,7 @@ CREATE OR REPLACE PROCEDURE sp_reassign_consignatario(
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    -- Validates original consignatario exists
+    -- Validar si el consignatario existe
     IF NOT EXISTS (
         SELECT 1
         FROM consignatario
@@ -217,7 +217,7 @@ BEGIN
             p_consignatarioid_actual, p_clienteid_actual;
     END IF;
 
-    -- Validates destination client exists
+    -- Validar si el cliente destinatario existe
     IF NOT EXISTS (
         SELECT 1
         FROM cliente
@@ -228,7 +228,7 @@ BEGIN
             p_clienteid_nuevo;
     END IF;
 
-    -- If client does not change, keep same consignatarioid
+    -- si el cliente no camiba, mantener consignatarioid
     IF p_clienteid_actual = p_clienteid_nuevo THEN
         p_consignatarioid_nuevo := p_consignatarioid_actual;
 
@@ -240,13 +240,13 @@ WHERE clienteid = p_clienteid_actual
   AND consignatarioid = p_consignatarioid_actual;
 
 ELSE
-        -- Generates next consignatarioid for destination client
+    -- Generar siguiente consignatarioid para el cliente destino
 SELECT COALESCE(MAX(consignatarioid), 0) + 1
 INTO p_consignatarioid_nuevo
 FROM consignatario
 WHERE clienteid = p_clienteid_nuevo;
 
--- Moves consignatario to destination client
+-- Mover consignatario a cliente destino
 UPDATE consignatario
 SET clienteid = p_clienteid_nuevo,
     consignatarioid = p_consignatarioid_nuevo,
