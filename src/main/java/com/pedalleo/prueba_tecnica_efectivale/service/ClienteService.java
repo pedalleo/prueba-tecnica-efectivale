@@ -20,7 +20,7 @@ public class ClienteService {
 
     private final ClienteMapper clienteMapper;
 
-    // Gets List of Clientes and maps it into ViewDtoList
+    // Get List of Clientes and maps it into ViewDtoList
     public List<ClienteViewDto> findLast5Clientes() {
 
         List<Cliente> clienteList = clienteRepository.findLast5Clientes();
@@ -28,7 +28,7 @@ public class ClienteService {
         return clienteMapper.toViewDtoList(clienteList);
     }
 
-    // Saves ClienteRequestDto into ClienteRepository
+    // Save ClienteRequestDto into ClienteRepository
     // and returns a ClienteResponseDto using the Cliente object built before
     @Transactional
     public ClienteResponseDto addCliente(ClienteRequestDto requestDto) {
