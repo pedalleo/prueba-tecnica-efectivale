@@ -15,6 +15,12 @@ public class ViewController {
 
     private final ConsignatarioService consignatarioService;
 
+    @GetMapping("/")
+    public String home() {
+
+        return "redirect:/clientes";
+    }
+
     @GetMapping("/clientes")
     public String clientesView(Model model) {
 
